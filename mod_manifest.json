@@ -1,0 +1,12 @@
+{
+  "id": "SlayDPSMod",
+  "version": "1.0.0",
+  "name": "DPS & Data Panel",
+  "author": "LWLA",
+  "description": "实时显示战斗数据统计与伤害分析。",
+  
+  "has_pck": true,
+  "has_dll": true,
+  "affects_gameplay": false
+  
+}

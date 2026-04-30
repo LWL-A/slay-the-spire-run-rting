@@ -1,0 +1,18 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Build outputs
+bin/
+obj/
+
+# Godot export artifacts
+*.pck
+*.exe
+*.dll
+
+# Godot import UID sidecars (optional)
+*.uid
+
+# Logs
+*.log

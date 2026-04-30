@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bnt5pmryplht5"]
+
+[ext_resource type="Script" uid="uid://47oeuy4nq5wu" path="res://playerscorecard.gd" id="1_hoac5"]
+[ext_resource type="Shader" uid="uid://dbipiipk1w7rd" path="res://offense.gdshader" id="2_iyjer"]
+[ext_resource type="Texture2D" uid="uid://c17bwnlbml3h6" path="res://assets/伤害手绘填充.png" id="3_eybvb"]
+[ext_resource type="Texture2D" uid="uid://b4semm00sabav" path="res://assets/灾厄毒手绘填充.png" id="4_rbcwu"]
+[ext_resource type="Texture2D" uid="uid://1ae13adaqvyg" path="res://assets/辅助伤害手绘填充.png" id="5_2ikx0"]
+[ext_resource type="Shader" uid="uid://bech42j811rc1" path="res://protect.gdshader" id="6_yagd1"]
+[ext_resource type="Texture2D" uid="uid://d3q38mkk0sx3n" path="res://assets/守护手绘填充.png" id="7_2i6ei"]
+[ext_resource type="Shader" uid="uid://de4c4sum0irmm" path="res://support.gdshader" id="8_7j35w"]
+[ext_resource type="Texture2D" uid="uid://cwwb6kwxgb8e3" path="res://assets/资源手绘填充.png" id="9_xte8h"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_grrdd"]
+shader = ExtResource("2_iyjer")
+shader_parameter/tex_damage = ExtResource("3_eybvb")
+shader_parameter/tex_poison = ExtResource("4_rbcwu")
+shader_parameter/tex_support = ExtResource("5_2ikx0")
+shader_parameter/fill_amount = 1.0
+shader_parameter/ratios = Vector3(1, 0, 0)
+shader_parameter/tiling = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aq41a"]
+shader = ExtResource("6_yagd1")
+shader_parameter/tex_protect = ExtResource("7_2i6ei")
+shader_parameter/self_tint = Color(1, 1, 1, 1)
+shader_parameter/other_tint = Color(0.6, 0.9, 1, 1)
+shader_parameter/fill_amount = 1.0
+shader_parameter/ratios = Vector2(0.5, 0.5)
+shader_parameter/tiling = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hhir1"]
+shader = ExtResource("8_7j35w")
+shader_parameter/tex_protect = ExtResource("9_xte8h")
+shader_parameter/self_tint = Color(1, 1, 1, 1)
+shader_parameter/other_tint = Color(1.5, 1.2, 0.5, 1)
+shader_parameter/fill_amount = 1.0
+shader_parameter/ratios = Vector2(0.5, 0.5)
+shader_parameter/tiling = 1.0
+
+[node name="PlayerScoreCard" type="PanelContainer" unique_id=816659142]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_hoac5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2071016376]
+layout_mode = 2
+
+[node name="PlayerInfo" type="HBoxContainer" parent="VBoxContainer" unique_id=1620954574]
+layout_mode = 2
+
+[node name="avator" type="TextureRect" parent="VBoxContainer/PlayerInfo" unique_id=1982506080]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="VBoxContainer/PlayerInfo" unique_id=581224952]
+layout_mode = 2
+
+[node name="Space" type="Control" parent="VBoxContainer/PlayerInfo" unique_id=1255301628]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Lap Counter" type="Label" parent="VBoxContainer/PlayerInfo" unique_id=918788639]
+layout_mode = 2
+
+[node name="offense" type="ColorRect" parent="VBoxContainer" unique_id=469614437]
+material = SubResource("ShaderMaterial_grrdd")
+layout_mode = 2
+
+[node name="protect" type="ColorRect" parent="VBoxContainer" unique_id=1498321347]
+material = SubResource("ShaderMaterial_aq41a")
+layout_mode = 2
+
+[node name="support" type="ColorRect" parent="VBoxContainer" unique_id=942284068]
+material = SubResource("ShaderMaterial_hhir1")
+layout_mode = 2

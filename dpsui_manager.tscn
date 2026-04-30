@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://b71te1d7q54k8"]
+
+[ext_resource type="Script" uid="uid://dyl7vqnxewgx0" path="res://scripts/DPSUIManager.gd" id="1_3oi7m"]
+
+[node name="DpsuiManager" type="CanvasLayer"]
+layer = 150
+script = ExtResource("1_3oi7m")
+
+[node name="CardContainer" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(350, 0)
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.093
+anchor_right = 1.0
+anchor_bottom = 0.093
+offset_left = -42.0
+offset_top = -0.26399994
+offset_right = -2.0
+offset_bottom = 39.736
+grow_horizontal = 0
